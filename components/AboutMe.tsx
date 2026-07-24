@@ -13,10 +13,10 @@ export default function AboutMe() {
             <div className="relative">
               <div className="w-80 lg:w-[380px] aspect-[4/5] rounded-3xl overflow-hidden border-4 border-emerald-500/30 shadow-2xl">
                 <Image
-                  src="/images/about-me.jpg"
+                  src="/images/imagen_about.png"
                   alt="Vladimir Virgüez"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   priority
                 />
               </div>

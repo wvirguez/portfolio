@@ -62,7 +62,7 @@ export default function Contact() {
         alert("❌ Hubo un error. Por favor intenta de nuevo.");
       }
     } catch (error) {
-      alert("❌ Error de conexión. Inténtalo más tarde.");
+      console.error("Error enviando email:", error);
     } finally {
       setIsSubmitting(false);
     }
