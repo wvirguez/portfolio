@@ -15,7 +15,8 @@ export default function AboutMe() {
                 <Image
                   src="/images/imagen_about.png"
                   alt="Vladimir Virgüez"
-                  fill
+                  width={400}
+                  height={300}
                   className="object-contain"
                   priority
                 />

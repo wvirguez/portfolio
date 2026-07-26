@@ -18,32 +18,32 @@ export default function Skills() {
       name: "Figma", 
       icon: <FaFigma size={42} /> },
     { 
-      name: "Photoshop", 
-      icon: "/icons/photoshop.png" },
+      name: "Photoshop",  
+      icon: "/icons/photoshop.png" },     //SI
     { 
       name: "Illustrator", 
-      icon: "/icons/illustrator.png" },
+      icon: "/icons/illustrator.png" },  //NO
     { 
-      name: "WooCommerce", 
-      icon: "/icons/woocommerce.png" },
+      name: "WooCommerce",     
+      icon: "/icons/woocom_1.png" },   //SI
     { 
       name: "Canva", 
-      icon: "/icons/canva.png" },
+      icon: "/icons/canva.png" },        //NO
     { 
       name: "HighLevel", 
-      icon: "/icons/highlevel.png" },
+      icon: "/icons/highlevel_2.png" },   // SI
     { 
       name: "React", 
-      icon: "/icons/react.png" },
+      icon: "/icons/react_1.png" },     //SI
     { 
       name: "Agentic AI", 
-      icon: "/icons/agentic_ia.png" },
+      icon: "/icons/agentic_2.png" },   //SI
     { 
       name: "Python", 
-      icon: "/icons/python.png" },
+      icon: "/icons/python.png" },   //NO
     { 
       name: "Full-Stack", 
-      icon: "/icons/full-stack.png" },
+      icon: "/icons/fullstack_1.png" },  //SI
     { 
       name: "PostgreSQL", 
       icon: <SiPostgresql size={42} color="#0073AA" /> },
@@ -109,7 +109,7 @@ export default function Skills() {
                         alt={skill.name}
                         width={64}
                         height={64}
-                        className="object-contain"
+                        style={{ width: 'auto', height: 'auto' }}
                       />
                     ) : (
                       skill.icon

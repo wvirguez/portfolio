@@ -53,15 +53,15 @@ export default function Hero() {
         {/* Right Side - Profile Photo */}
         <div className="flex justify-center lg:justify-end relative lg:min-h-[100dvh] items-center">
           <div className="relative">
-            <div className="w-[380px] md:w-[420px] h-[650px] lg:w-[460px] aspect-[4/5] overflow-hidden rounded-3xl border-4 border-emerald-500/20">
+            <div className="w-[380px] md:w-[420px] h-[550px] lg:w-[460px] aspect-[4/5] overflow-hidden rounded-3xl border-4 border-emerald-500/20">
               <Image
                 src="/images/imagen-hero.png"   // ← Cambia esta ruta por tu foto
-                alt="Vladimir Virgüez - Desarrollador Full-Stack y Diseñador UX/UI"
-                fill
-                className="object-cover"
+                alt="Vladimir Virgüez"
+                width={400}
+                height={500}
+                quality = {75}
+                className="w-full h-auto object-cover"
                 priority
-                quality={85}
-                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
             {/* Optional decorative glow */}
