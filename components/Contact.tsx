@@ -31,60 +31,49 @@ export default function Contact() {
     },
   ];
 
+  // URL de producción por defecto si la variable de entorno no se detecta en la exportación estática
+  const API_URL = process.env.NEXT_PUBLIC_CONTACT_API_URL || 'https://wvirguezp.com/api/contacto.php';
+
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name') as string;
-    const email = formData.get('email') as string;
-    const phone = (formData.get('phone') as string) || 'No especificado';
-    const subject = (formData.get('subject') as string) || 'Sin asunto';
-    const message = formData.get('message') as string;
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+    
+    // Mapeo de datos acorde a las variables del backend PHP
+    const payload = {
+      nombre: formData.get('name') as string,
+      email: formData.get('email') as string,
+      telefono: (formData.get('phone') as string) || '',
+      asunto: (formData.get('subject') as string) || 'Sin asunto',
+      mensaje: formData.get('message') as string,
+    };
 
     try {
-      // Petición directa a la API de Resend accesible desde el cliente
-      const res = await fetch('https://contact-api-flexinet.vercel.app/api/contact', {
+      const res = await fetch(API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.NEXT_PUBLIC_RESEND_API_KEY}`,
         },
-        body: JSON.stringify({
-          from: 'Contacto Portafolio <onboarding@resend.dev>',
-          to: ['contact@wvirguezp.com'], // ← Sustituye por tu correo receptor real
-          replyTo: email,
-          subject: `Mensaje de Portafolio: ${subject}`,
-          html: `
-            <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; max-width: 600px; margin: auto; border: 1px solid #e4e4e7; border-radius: 12px;">
-              <h2 style="color: #10b981; border-bottom: 2px solid #10b981; padding-bottom: 8px;">Nuevo mensaje de contacto</h2>
-              <p><strong>Nombre:</strong> ${name}</p>
-              <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Teléfono:</strong> ${phone}</p>
-              <p><strong>Asunto:</strong> ${subject}</p>
-              <hr style="border: 0; border-top: 1px solid #e4e4e7; margin: 16px 0;" />
-              <p><strong>Mensaje:</strong></p>
-              <p style="white-space: pre-wrap; background: #f4f4f5; padding: 16px; border-radius: 8px; color: #18181b;">${message}</p>
-            </div>
-          `,
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
+      const data = await res.json();
+
+      if (res.ok && data.estado === 'exito') {
         alert("✅ ¡Mensaje enviado con éxito! Te contactaré pronto.");
-        e.currentTarget.reset();
+        formElement.reset();
       } else {
-        const errorData = await res.json();
-        console.error("Error devuelto por Resend:", errorData);
-        alert("❌ Hubo un error al enviar el mensaje. Por favor intenta de nuevo.");
+        alert(`❌ ${data.mensaje || "Hubo un error al enviar el mensaje. Intenta de nuevo."}`);
       }
     } catch (error) {
-      console.error("Error de conexión al enviar email:", error);
-      alert("❌ Ocurrió un error de red. Inténtalo más tarde.");
+      console.error("Error de conexión al enviar correo:", error);
+      alert("❌ Ocurrió un error de red al conectar con el servidor.");
     } finally {
       setIsSubmitting(false);
     }
